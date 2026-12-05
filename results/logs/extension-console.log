@@ -1,0 +1,36 @@
+started 2026-12-01T23:13:31+0530
+{
+ "images": 95,
+ "images_used": 95,
+ "point": {
+  "final_pass_share": 0.41747103275867364,
+  "intermediate_share": 0.535436647789751,
+  "full_gain": 0.0013917644902279496
+ },
+ "final_pass_share_ci95": [
+  0.4113183472128255,
+  0.4237759161805213
+ ],
+ "decision": "supported: intermediate bounds carry a material share",
+ "mechanism": {
+  "fastlin": {
+   "mean_unstable_last_hidden": 667.7789473684211,
+   "mean_width_last_hidden": 1.5854614970327556
+  },
+  "ada": {
+   "mean_unstable_last_hidden": 583.6526315789474,
+   "mean_width_last_hidden": 1.3245364233056922
+  }
+ },
+ "ordering": {
+  "discordant": 95,
+  "ada_above": 95,
+  "sign_test_p_two_sided": 5.048709793414476e-29,
+  "inconclusive": false,
+  "mean_relative_gain": 0.16771128984647699
+ },
+ "seconds": 262.8
+}
+receipt results/receipts/extension.json.gz: returncode 0, 263.086 s
+exit_code 0
+finished 2026-12-01T23:17:54+0530

@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/crown-split-cases.json"
+exit 0
+export ok: 2 case(s) [8568, 8974] tie back to dist/data.json and results/extension/bounds.jsonl; claims C1, C4, C6, C8
+

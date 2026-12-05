@@ -1,0 +1,76 @@
+{
+ "label": "clean rerun",
+ "environment": "the same locked environment (environment/.venv from uv.lock, no new build); bytecode not written (PYTHONDONTWRITEBYTECODE=1 and -B for the launcher, sys.dont_write_bytecode in the runner) and not read for any module imported after start (sys.pycache_prefix set to a directory that is never created); credential-free environment from scripts/launch.py; seal checked before start",
+ "commands": [
+  "cd ../../toolkit && python3 -B -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 python3 -B ../projects/study-091/scripts/launch.py rerun rerun_extension.py",
+  "environment/.venv/bin/python -B validate/compare_rerun.py --write"
+ ],
+ "command_cwd": "the package directory for the second command; the first ran with the equivalent absolute paths",
+ "runner": "scripts/rerun_extension.py calls the sealed scripts/run_extension.py main() unchanged, with its output directory, run record path and overwrite check pointed at results/rerun/",
+ "first_run": "results/extension/",
+ "rerun_outputs": [
+  "results/rerun/extension/bounds.jsonl",
+  "results/rerun/extension/summary.json",
+  "results/rerun/extension/progress.jsonl",
+  "results/rerun/extension-run.json"
+ ],
+ "receipt": "results/receipts/rerun.json.gz",
+ "receipt_returncode": 0,
+ "runner_seconds": 265.669,
+ "run_record_exit_code": 0,
+ "console_log": "results/logs/rerun-console.log",
+ "started": "2026-12-01T23:23:21+0530",
+ "finished": "2026-12-01T23:29:02+0530",
+ "compared": [
+  "rows[].test_index",
+  "rows[].label",
+  "rows[].target",
+  "rows[].fastlin/fastlin",
+  "rows[].ada/ada",
+  "rows[].fastlin/ada",
+  "rows[].ada/fastlin",
+  "rows[].mechanism_at_fastlin_eps.*[].unstable",
+  "rows[].mechanism_at_fastlin_eps.*[].mean_width",
+  "summary.point.final_pass_share (4 decimals)",
+  "summary.images",
+  "summary.images_used",
+  "summary.decision",
+  "summary.ordering.discordant",
+  "summary.ordering.ada_above",
+  "summary.ordering.inconclusive",
+  "summary.point.final_pass_share",
+  "summary.point.intermediate_share",
+  "summary.point.full_gain",
+  "summary.final_pass_share_ci95[0]",
+  "summary.final_pass_share_ci95[1]",
+  "summary.mechanism.fastlin.mean_unstable_last_hidden",
+  "summary.mechanism.fastlin.mean_width_last_hidden",
+  "summary.mechanism.ada.mean_unstable_last_hidden",
+  "summary.mechanism.ada.mean_width_last_hidden",
+  "summary.ordering.sign_test_p_two_sided",
+  "summary.ordering.mean_relative_gain"
+ ],
+ "excluded_fields": [
+  "summary.seconds",
+  "progress.jsonl seconds",
+  "receipt seconds"
+ ],
+ "tolerances": {
+  "certified_eps": "1e-9 relative per image (PROTOCOL.md, same machine)",
+  "S": "equal to 4 decimals (PROTOCOL.md, same machine)",
+  "other summary floats and mean_width": "1e-9 relative (chosen here, stricter than needed)",
+  "identities, counts, unstable counts, decision": "exact"
+ },
+ "rows_compared": 95,
+ "max_relative_difference": {
+  "certified_eps": 0.0,
+  "mean_width": 0.0,
+  "summary_floats": 0.0
+ },
+ "S": {
+  "first": 0.41747103275867364,
+  "rerun": 0.41747103275867364
+ },
+ "matched": true,
+ "differences": []
+}

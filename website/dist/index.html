@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Where CROWN-Ada's certified-radius gain comes from</title>
+  <meta name="description" content="An independent study of CROWN that splits CROWN-Ada's certified-radius gain over Fast-Lin into its two passes on one retrained MNIST network, with a case view for every test image used.">
+  <script type="module" crossorigin src="/crown-ada-gain-split/assets/main-DM817zkM.js"></script>
+  <link rel="stylesheet" crossorigin href="/crown-ada-gain-split/assets/main-DbHX4qNK.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">CROWN gain split</p>
+    <p class="masthead-meta">An independent study of a NeurIPS 2018 paper on certified robustness</p>
+  </header>
+  <main id="main" tabindex="-1">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page reads data.json from its own folder; if that file is missing or damaged, nothing below can be shown.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <div class="first">
+        <section class="lead" aria-labelledby="question">
+          <h1 id="question">How much of <span class="nowrap">CROWN-Ada's</span> certified-radius gain over <span class="nowrap">Fast-Lin</span> comes from the last backward pass?</h1>
+
+          <h2>What the paper showed, on the authors' model</h2>
+          <p>CROWN certifies that no ℓ∞ perturbation smaller than a radius ε can turn a network's prediction into a chosen target class, by bounding each activation between two lines and carrying them backward from the output. Its ReLU variant CROWN-Ada picks a tighter lower line than Fast-Lin. On MNIST 3×[1024] with ℓ∞ and random targets, the paper reports CROWN-Ada's radius +16.2% above Fast-Lin's (Table 6, 100 images).</p>
+
+          <h2>What we found on our retrained network</h2>
+          <p class="finding">Using CROWN-Ada's slopes only in the final backward pass keeps <span class="num key-figure">0.4175</span> of its gain over Fast-Lin (95% interval <span class="num">0.4113</span> to <span class="num">0.4238</span>, 95 of 95 MNIST test images). The upper limit is below the 0.75 threshold sealed before the run, so more than half of the gain needs the tighter hidden-layer bounds.</p>
+
+          <h2>Control on the same network</h2>
+          <p>CROWN-Ada's radius is above Fast-Lin's on 95 of 95 images (two-sided sign test p = 5.0e-29), with a mean per-image gain of +16.8%.</p>
+
+          <p class="meta">Both of our results come from one retrained 3×[1024] ReLU network with ℓ∞ and random targets, and both are labelled clean rerun (claims C1, C2 and C8).</p>
+        </section>
+
+        <section class="case" id="case" aria-labelledby="case-title">
+          <h2 id="case-title">Case view for one test image on our retrained network</h2>
+          <p class="meta">Image values from the validated <code>results/extension/bounds.jsonl</code>; cohort marks from claims C1 and C4.</p>
+          <div class="controls">
+            <label class="field"><span>Test image</span><select id="case-select"></select></label>
+            <label class="field"><span>Compare with</span><select id="compare-select"></select></label>
+          </div>
+
+          <figure class="ruler" aria-labelledby="ruler-title">
+            <figcaption id="ruler-title">Where each image's mixed radius falls between its Fast-Lin and CROWN-Ada radii. Thin ticks are the 95 images; the cohort share is a ratio of means.</figcaption>
+            <div class="strip-row" id="row-final">
+              <p class="strip-label" id="label-final"></p>
+              <svg class="strip" id="strip-final" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+            <div class="strip-row" id="row-inter">
+              <p class="strip-label" id="label-inter"></p>
+              <svg class="strip" id="strip-inter" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+            <div class="axis"><span id="axis-start">0 is the image's Fast-Lin radius</span><span id="axis-end">1 is its CROWN-Ada radius</span></div>
+            <p class="key"><span class="key-item"><span class="key-mark key-a" aria-hidden="true"></span>selected image</span> <span class="key-item"><span class="key-mark key-b" aria-hidden="true"></span>comparison image</span> <span class="key-item"><span class="key-mark key-cohort" aria-hidden="true"></span>cohort value with its 95% interval</span> <span class="key-item"><span class="key-mark key-threshold" aria-hidden="true"></span>0.75 threshold</span></p>
+          </figure>
+
+          <div class="actions">
+            <button id="play" type="button">Play walkthrough</button>
+            <button id="pause" type="button">Pause</button>
+            <button id="reset" type="button">Reset</button>
+            <button id="export" type="button" class="primary">Export these cases</button>
+          </div>
+          <p id="playstate" class="step-line" aria-live="polite"></p>
+
+          <div class="ev-table scroll-region" role="region" aria-label="Certified radii and shares for the selected and comparison images" tabindex="0">
+            <table class="evidence">
+              <thead><tr><th scope="col">Variant (hidden layers, final pass)</th><th scope="col" id="col-a">Selected</th><th scope="col" id="col-b">Comparison</th></tr></thead>
+              <tbody id="evidence-body"></tbody>
+            </table>
+          </div>
+          <div class="ev-cards" id="evidence-cards"></div>
+        </section>
+      </div>
+
+      <div class="more">
+        <details>
+          <summary><h2>The paper and its method (Zhang, Weng, Chen, Hsieh and Daniel, NeurIPS 2018)</h2></summary>
+          <div class="body">
+            <h3>What it set out to do</h3>
+            <p>The paper sets out to certify a lower bound on the smallest ℓ∞ distortion that can push a network from its predicted class to a target class, for networks with general activations (ReLU, tanh, sigmoid and arctan). It extends the linear bounds of Fast-Lin, which handled ReLU only.</p>
+            <h3>The method in plain terms</h3>
+            <p>Each hidden neuron has an interval of possible inputs once the input is allowed to move by ε. Where that interval crosses zero, CROWN draws one line above the activation and one below it. Composing these lines backward from the output margin gives a linear function of the input that bounds the margin from below; the largest ε for which that bound stays positive is the certified radius.</p>
+            <p>For an uncertain ReLU neuron the upper line is the chord across the interval. Fast-Lin uses a lower line parallel to it. CROWN-Ada uses slope 1 when the upper end of the interval is at least as far from zero as the lower end, and slope 0 otherwise, which leaves less area between the line and the ReLU. The same choice is made twice: once while computing the intervals of the hidden layers, and once in the final pass from the output.</p>
+            <p class="chips-legend">In the case view a hatched cell <span class="chip" aria-hidden="true"><span class="cell hatch"></span><span class="cell hatch"></span></span> stands for Fast-Lin's parallel lower line and a solid cell <span class="chip" aria-hidden="true"><span class="cell solid"></span><span class="cell solid"></span></span> for CROWN-Ada's adaptive line. The left cell is the hidden layers, the right cell the final pass.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><h2>Reproduction on our retrained network, compared with the paper's Table 6</h2></summary>
+          <div class="body">
+            <p>The authors' pretrained model archive did not respond on 1 December 2026, so the network was retrained here (seed 0, 10 epochs) and reaches 98.03% test accuracy (9,803 of 10,000). Label: actual local execution.</p>
+            <dl class="pair-list">
+              <dt>Ordering</dt><dd>CROWN-Ada above Fast-Lin on 95 of 95 images, two-sided sign test p = 5.0e-29 (clean rerun).</dd>
+              <dt>Relative gain</dt><dd>+16.8% here against +16.2% in Table 6. Ours is a mean of per-image ratios on the retrained model; the paper's is a ratio of mean bounds over 100 images on the authors' model (clean rerun).</dd>
+              <dt>Absolute radii</dt><dd>Not comparable: on 20 development images the mean Fast-Lin bound is 0.008779, 2.5 times below the reported 0.02216 (actual local execution).</dd>
+            </dl>
+            <p>The ordering and the relative gain match the paper. The absolute radii do not, so this page compares only relative quantities with it.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><h2>Extension on our retrained network, 95 test images</h2></summary>
+          <div class="body">
+            <p>Each image's radius was computed four ways, with Fast-Lin or CROWN-Ada slopes for the hidden-layer intervals and, separately, for the final pass. The share kept is the cohort mean of (mixed radius minus Fast-Lin radius) over the cohort mean of (CROWN-Ada radius minus Fast-Lin radius), sealed with its 0.75 threshold before the run.</p>
+            <dl class="pair-list">
+              <dt>CROWN-Ada in the final pass only</dt><dd>Share kept 0.4175, 95% interval 0.4113 to 0.4238, 95 of 95 images. The upper limit is below 0.75, so the registered hypothesis is supported (clean rerun).</dd>
+              <dt>Precision</dt><dd>Interval half-width 0.006; the registered design allowed up to 0.10 (clean rerun).</dd>
+              <dt>CROWN-Ada in the hidden layers only</dt><dd>Share kept 0.5354 (clean rerun).</dd>
+              <dt>Interaction between the passes</dt><dd>The remaining 0.0471 of the gain (separately implemented local validation).</dd>
+              <dt>Mechanism, hidden layer 2</dt><dd>At each image's Fast-Lin radius, hidden layer 2 (1,024 units) has 667.8 unstable neurons on average under Fast-Lin intermediate bounds and 583.7 under CROWN-Ada, with mean interval width 1.585 against 1.325 (clean rerun).</dd>
+              <dt>Hidden layer 1</dt><dd>Bounds identical under both rules in 95 of 95 images, because they use no relaxation (separately implemented local validation).</dd>
+            </dl>
+          </div>
+        </details>
+
+        <details>
+          <summary><h2>How the case view application works</h2></summary>
+          <div class="body">
+            <p>The case view lists every image in the cohort by MNIST test index, its true label and the random target class it was certified against. Choosing an image shows its four certified radii, the share each mixed variant keeps, and the unstable neurons in hidden layer 2 under each rule, beside a second image for comparison. On the ruler the selected image is the thick tick on each row and the comparison image the dashed one; the other ticks are the rest of the cohort.</p>
+            <p>The page opens on the image whose final-pass share is the median of the cohort, compared with the image whose share is largest. Your last choice is kept in this browser when storage is allowed.</p>
+            <p>Export saves both images as JSON with the package version, the sha256 of the page data and the claim ids it rests on. To check an export, run <code>python3 website/tools/check_export.py crown-split-cases.json</code> from the package folder: it recomputes each share from the exported radii and compares every value with the page data and with results/extension/bounds.jsonl.</p>
+            <p>MNIST pixels are not shown on this page; the cases are identified by their test-set index.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><h2>Methods and limits of our runs on the retrained network</h2></summary>
+          <div class="body">
+            <ul>
+              <li>One trained model, so the interval covers image-to-image variation only; the share could move with training, seed or architecture.</li>
+              <li>One network size (3×[1024], two hidden layers), one norm (ℓ∞) and random targets.</li>
+              <li>The bounds come from a numpy reimplementation of the paper's ReLU bounds, checked by unit tests against sampled points but not against the released code or auto_LiRPA on the same weights.</li>
+              <li>A separately written validator recomputed every summary value from the raw outputs (29 of 29 checks pass) and rejected 6 of 6 planted corruptions. It does not recompute per-image bounds.</li>
+              <li>A clean rerun on the same machine reproduced all 380 certified radii (95 images, 4 variants) bitwise; it tests determinism, not the correctness of the bound code.</li>
+              <li>The sealed run took 263.1 s of runner time on one laptop CPU.</li>
+              <li>Not run: ℓ1 and ℓ2 norms, runner-up and least-likely targets, the 2×[1024] and 4×[1024] networks, and a cross-check of the bound code against the released code or auto_LiRPA.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary><h2>Evidence for every claim, with its label</h2></summary>
+          <div class="body">
+            <ol class="claims" id="claims-list"></ol>
+          </div>
+        </details>
+
+        <details>
+          <summary><h2>Sources and licenses</h2></summary>
+          <div class="body">
+            <ul>
+              <li>Paper: Zhang, Weng, Chen, Hsieh and Daniel, "Efficient Neural Network Robustness Certification with General Activation Functions", NeurIPS 2018, <a href="https://arxiv.org/abs/1811.00866v1">arXiv abstract</a>.</li>
+              <li>Released code: <a href="https://github.com/huanzhang12/CROWN-Robustness-Certification">CROWN-Robustness-Certification</a>, Apache License 2.0, read at commit c195bed; not run here.</li>
+              <li>Data: MNIST test set, by Yann LeCun and Corinna Cortes, CC BY-SA 3.0; no images are reproduced on this page.</li>
+              <li>Design reference: <a href="https://github.com/heydamir/unslop">unslop</a> by Damir Sokolovsky, CC BY 4.0, commit 620163e. Used as a checklist; no code or text copied.</li>
+              <li>Fonts: Galvji and PT Mono as installed system fonts; none are shipped with the page.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Efficient Neural Network Robustness Certification with General Activation Functions"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/crown-ada-gain-split">Source and supplied research evidence</a></p></body>
+</html>

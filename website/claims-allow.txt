@@ -1,0 +1,6 @@
+# Bibliographic numbers that are not results: the paper's publication year.
+2018
+# License names, not results: Apache License 2.0, CC BY 4.0 and CC BY-SA 3.0.
+2.0
+4.0
+3.0

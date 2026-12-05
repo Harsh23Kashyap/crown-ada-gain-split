@@ -1,0 +1,13 @@
+{
+ "images": 20,
+ "norm": "linf",
+ "targets": "random",
+ "mean_fastlin": 0.00877923631668091,
+ "mean_crown_ada": 0.010254501819610596,
+ "improvement_of_means": 0.16804029982956714,
+ "images_ada_above_fastlin": 20,
+ "images_ada_below_fastlin": 0,
+ "median_per_image_ratio": 1.1654521062122956,
+ "mean_seconds_fastlin": 0.5697,
+ "mean_seconds_crown_ada": 0.5652999999999999
+}

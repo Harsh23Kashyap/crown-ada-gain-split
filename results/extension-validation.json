@@ -1,0 +1,264 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/bounds.jsonl": "4d61f46f3acda92d417978e38b7a567ce21222aad3e47aae2e2ea449d4dd24c7",
+  "results/extension/summary.json": "3e5f2951301e6081a2836266dfb7b20cd9ed679604896c445e95380cfa5a033e",
+  "results/extension/progress.jsonl": "c0fe2d8550f647877b29f44edc1d4a862efca2465f02cfb74266f48c01bcbd2a",
+  "results/extension-run.json": "5aea2807827254e4c86678910fa57829450ee3aedcd66d0af4d196ab0d156723",
+  "results/receipts/extension.json.gz": "c088dc2aefea92c3b5db1a2f422380bc3f9c88dc04f076d1be02ccee5feeaa94",
+  "results/baseline/dev-bounds.jsonl": "6cf74cf4186cdbe8db5e711528a7a706b77c4d1961cd457af08e2d8171e46727",
+  "results/freeze.json": "e1f3c54a0e57b27fa48d888971f1a4a1461927d6802a1da5c436a45ef7ba5976",
+  "results/model/mnist_3x1024.npz": "09fbc558f56956e36c9607b61af75fd6f7359bc3f41a6cc19022971e03541211",
+  "PROTOCOL.md": "e5ab6911daa33af61ce455559dbb4dd3c0649c88b1bcd317328e4696d6162353",
+  "FEASIBILITY.md": "a26c5f22f304f75d41d79ef4a78a7be2044e02cdd27bd3e7e73d212a7566bf5c",
+  "cache/datasets/mnist/t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+  "cache/datasets/mnist/t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: every sealed file matches results/freeze.json",
+   "ok": true,
+   "detail": "16 of 16 match"
+  },
+  {
+   "name": "MNIST test files match the sha256 pinned in FEASIBILITY.md",
+   "ok": true,
+   "detail": "4 pinned"
+  },
+  {
+   "name": "model accuracy equals the reported 9,803 of 10,000",
+   "ok": true,
+   "detail": "9803 of 10000"
+  },
+  {
+   "name": "run record: ran, exit 0, outputs present",
+   "ok": true
+  },
+  {
+   "name": "development slice equals the recomputed positions 1 to 20",
+   "ok": true,
+   "detail": "20 of 20"
+  },
+  {
+   "name": "receipt: return code 0, no timeout, empty stderr",
+   "ok": true
+  },
+  {
+   "name": "row count equals the registered cohort size",
+   "ok": true,
+   "detail": "95 rows, 95 registered"
+  },
+  {
+   "name": "test indices distinct",
+   "ok": true,
+   "detail": "95 distinct of 95"
+  },
+  {
+   "name": "cohort membership equals the recomputed positions 21 to 115",
+   "ok": true,
+   "detail": "95 of 95 shared"
+  },
+  {
+   "name": "cohort order equals the recomputed permutation order",
+   "ok": true,
+   "detail": "95 of 95 positions agree"
+  },
+  {
+   "name": "split: no cohort image in the development slice",
+   "ok": true,
+   "detail": "0 overlapping"
+  },
+  {
+   "name": "labels equal the MNIST test labels",
+   "ok": true,
+   "detail": "95 of 95 agree"
+  },
+  {
+   "name": "targets follow the seeded rule and differ from the label",
+   "ok": true,
+   "detail": "95 of 95 agree"
+  },
+  {
+   "name": "images and images_used match the rows",
+   "ok": true,
+   "detail": "rows 95, usable 95, excluded 0"
+  },
+  {
+   "name": "mechanism records: one per hidden layer, counts within 0 to 1024",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: hidden layer 1 bounds do not depend on the relaxation rule",
+   "ok": true,
+   "detail": "95 of 95 identical"
+  },
+  {
+   "name": "primary endpoint S recomputed",
+   "ok": true,
+   "detail": "0.417471032759 against 0.417471032759"
+  },
+  {
+   "name": "intermediate-only share S' recomputed",
+   "ok": true,
+   "detail": "0.535436647790"
+  },
+  {
+   "name": "full gain recomputed",
+   "ok": true,
+   "detail": "0.00139176449023"
+  },
+  {
+   "name": "95% bootstrap interval recomputed (2,000 resamples, seed 12345)",
+   "ok": true,
+   "detail": "0.411318 to 0.423776"
+  },
+  {
+   "name": "interval stable under another seed and 20,000 resamples (within 0.002)",
+   "ok": true,
+   "detail": "0.411018 to 0.424151"
+  },
+  {
+   "name": "decision follows the registered rule",
+   "ok": true,
+   "detail": "supported"
+  },
+  {
+   "name": "ordering counts recomputed",
+   "ok": true,
+   "detail": "95 of 95 discordant above"
+  },
+  {
+   "name": "sign test p recomputed",
+   "ok": true,
+   "detail": "5.04871e-29"
+  },
+  {
+   "name": "ordering inconclusive flag",
+   "ok": true,
+   "detail": "floor 10"
+  },
+  {
+   "name": "mean relative gain recomputed",
+   "ok": true,
+   "detail": "0.167711289846"
+  },
+  {
+   "name": "mechanism means recomputed",
+   "ok": true,
+   "detail": "{\"fastlin\": {\"mean_unstable_last_hidden\": 667.7789473684211, \"mean_width_last_hidden\": 1.5854614970327556}, \"ada\": {\"mean_unstable_last_hidden\": 583.6526315789474, \"mean_width_last_hidden\": 1.3245364233056922}}"
+  },
+  {
+   "name": "summary equals the summary printed in the receipt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress log: 95 lines, done 1 to 95 in order",
+   "ok": true,
+   "detail": "95 lines"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two cohort rows",
+   "rejected": true,
+   "failed_checks": [
+    "cohort order equals the recomputed permutation order",
+    "95% bootstrap interval recomputed (2,000 resamples, seed 12345)"
+   ]
+  },
+  {
+   "name": "score change: one image's fastlin/ada bound up 1%",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint S recomputed",
+    "95% bootstrap interval recomputed (2,000 resamples, seed 12345)"
+   ]
+  },
+  {
+   "name": "membership change: one cohort image replaced by a development image",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership equals the recomputed positions 21 to 115",
+    "cohort order equals the recomputed permutation order",
+    "split: no cohort image in the development slice"
+   ]
+  },
+  {
+   "name": "label flip: one row's label moved to another class",
+   "rejected": true,
+   "failed_checks": [
+    "labels equal the MNIST test labels"
+   ]
+  },
+  {
+   "name": "membership change: one row dropped",
+   "rejected": true,
+   "failed_checks": [
+    "row count equals the registered cohort size",
+    "cohort membership equals the recomputed positions 21 to 115",
+    "cohort order equals the recomputed permutation order",
+    "images and images_used match the rows",
+    "primary endpoint S recomputed",
+    "intermediate-only share S' recomputed",
+    "full gain recomputed",
+    "95% bootstrap interval recomputed (2,000 resamples, seed 12345)",
+    "ordering counts recomputed",
+    "sign test p recomputed",
+    "mean relative gain recomputed",
+    "mechanism means recomputed",
+    "progress log: 95 lines, done 1 to 95 in order"
+   ]
+  },
+  {
+   "name": "score change: reported S moved by 0.001 in summary.json",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint S recomputed",
+    "summary equals the summary printed in the receipt"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.4174710327586735,
+  "primary_endpoint_ci95": [
+   0.4113183472128255,
+   0.4237759161805213
+  ],
+  "intermediate_share": 0.5354366477897509,
+  "interaction": 0.04709231945157566,
+  "full_gain": 0.00139176449022795,
+  "decision": "supported",
+  "images": 95,
+  "images_used": 95,
+  "excluded": 0,
+  "ordering": {
+   "discordant": 95,
+   "ada_above": 95,
+   "sign_test_p_two_sided": 5.048709793414476e-29,
+   "mean_relative_gain": 0.16771128984647699
+  },
+  "mechanism_hidden_layer_2": {
+   "fastlin": {
+    "mean_unstable_last_hidden": 667.7789473684211,
+    "mean_width_last_hidden": 1.5854614970327556
+   },
+   "ada": {
+    "mean_unstable_last_hidden": 583.6526315789474,
+    "mean_width_last_hidden": 1.3245364233056922
+   }
+  },
+  "hidden_layer_1_identical": 95,
+  "interval_other_seed_20000": [
+   0.41101789201941086,
+   0.4241510636349228
+  ]
+ },
+ "not_checked": [
+  "per-image certified bounds were not recomputed here (the clean rerun covers that)",
+  "agreement with the released code or auto_LiRPA on the same weights"
+ ]
+}

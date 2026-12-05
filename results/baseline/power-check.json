@@ -1,0 +1,12 @@
+{
+ "dev_images": 20,
+ "mean_gain": 0.0014752655029296878,
+ "sd_gain": 0.00036614913103328266,
+ "cv_gain": 0.24819202394833845,
+ "half_width_target": 0.1,
+ "n_needed_for_share": 95,
+ "ordering_sign_test_p_two_sided": 1.9073486328125e-06,
+ "relative_gain_mean": 0.1676507658073283,
+ "relative_gain_sd": 0.01417726789932377,
+ "relative_gain_ci95_halfwidth_at_dev_n": 0.006213461612590264
+}

@@ -1,0 +1,22 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T23:10:00+0530",
+ "files": {
+  "PROTOCOL.md": "e5ab6911daa33af61ce455559dbb4dd3c0649c88b1bcd317328e4696d6162353",
+  "environment/pyproject.toml": "c30ca5167c4034e8650e49e5e1565e35398821fafaab5717092b8deef637d0cf",
+  "environment/uv.lock": "fb9204dc5abddb50beabaf29e2f309207ff3653a3e1b9fdf17635abbe8ce43b1",
+  "results/model/mnist_3x1024.npz": "09fbc558f56956e36c9607b61af75fd6f7359bc3f41a6cc19022971e03541211",
+  "scripts/common.py": "0e92219a9aa813c9d6e6ffda3842091022363d47b8112e149c9680eeebf797ba",
+  "scripts/launch.py": "5b6a2c2dd372e02f10359693cebc0913c54f7be0815e83d650668abea7252d81",
+  "scripts/power_check.py": "eecf215505665dc38a7e4ce92ac24431daf98b2915d26d3cb34da0b5b9680b4c",
+  "scripts/run_baseline.py": "3e4500afeb1cc6f10c6cd73e6f1f6be42e8ca18d34201b2a91866f8d04990238",
+  "scripts/run_extension.py": "ec0f3e59302cff8f69af8af69d9c2549cd9a4922be4d035fa776ae15f88445c1",
+  "scripts/train_model.py": "437a24a6ede81d87a233ecf56c720b9a34199cc7164e6f1acb7982af3e71930f",
+  "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/cohort.py": "30b88db2d9d8814c090cdbb7d1e80c5616b577619093c6a03d67b08b66c961be",
+  "src/crown.py": "72edec33fd30e1f30cbb5bea261a72720491aef00d1e2f738a7cebae7163fa73",
+  "src/mlp.py": "83fc1c32d3e924d60c1cb23320fdccc4d11c577fb02aff72945c30923f9068fc",
+  "src/mnist.py": "ea45c720a8003389fafd5af18aea5482960a551b21e484b682e4fd5269a45294",
+  "tests/test_crown.py": "9910431a2c4b5f40788472fbe3abf191be8e27bde13f269b72adea91e79a4dfc"
+ }
+}

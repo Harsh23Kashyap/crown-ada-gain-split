@@ -1,0 +1,19 @@
+{
+ "hidden": [
+  1024,
+  1024
+ ],
+ "recipe": {
+  "epochs": 10,
+  "batch": 256,
+  "lr": 0.05,
+  "decay": 0.0001,
+  "momentum": 0.9,
+  "seed": 0
+ },
+ "train_images": 60000,
+ "test_accuracy": 0.9803,
+ "test_images": 10000,
+ "seconds": 15.1,
+ "numpy": "2.3.5"
+}

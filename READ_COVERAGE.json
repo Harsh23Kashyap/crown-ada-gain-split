@@ -1,0 +1,65 @@
+{
+  "paper": {
+    "title": "Efficient Neural Network Robustness Certification with General Activation Functions",
+    "version": "arXiv 1811.00866v1",
+    "url": "https://arxiv.org/abs/1811.00866v1",
+    "pdf_sha256": "7b57198bb3693c7a32c1000f2585b7772b5e76c6954614d8d3392c7a1a32ad32",
+    "source_sha256": "63cd9b45727d677ba300bcdb8f65fa8cf84001551aeb5ca7e9ebed07fda911cf"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Background and Related Work (with Table 1)",
+    "3.1 General framework (Definition 3.1, Theorem 3.2, Corollary 3.3, certified lower bound by search, time complexity)",
+    "3.2 Case studies: ReLU adaptive lower bound, tanh, sigmoid and arctan bounds (text)",
+    "3.3 Extension to quadratic bounds (first paragraph and equations)",
+    "4 Experiments (methods, models and data, setup, results; Figure 2, Table 4, Table 5)",
+    "5 Conclusion",
+    "E.1 Results on CROWN-Ada (Table 6)"
+  ],
+  "pages_total": 17,
+  "pages_read": 9,
+  "pages_skimmed": 8,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 7, 8, 16],
+  "pages_skimmed_list": [9, 10, 11, 12, 13, 14, 15, 17],
+  "figures_total": 4,
+  "figures_inspected": [
+    "Figure 2(a) MNIST 2x[20] l2 (figs/MNIST2x20_L2.png, viewed as image)",
+    "Figure 2(b) MNIST 2x[20] linf (figs/MNIST2x20_Linf.png, viewed as image)",
+    "Figure 2(c) MNIST 3x[20] l2 (figs/MNIST3x20_L2.png, viewed as image)",
+    "Figure 2(d) MNIST 3x[20] linf (figs/MNIST3x20_Linf.png, viewed as image)"
+  ],
+  "tables_inspected": [
+    "Table 4 (large ReLU networks, LaTeX source)",
+    "Table 5 (four activations, LaTeX source)",
+    "Table 6 (appendix E.1, all ReLU networks and targets, LaTeX source)"
+  ],
+  "code": {
+    "repo": "https://github.com/huanzhang12/CROWN-Robustness-Certification",
+    "commit": "c195bed8ce553b873cc3aedc6046238be9867c28",
+    "license": "Apache-2.0",
+    "files_read": [
+      {"path": "LICENSE", "lines": 16},
+      {"path": "README.md", "lines": 28},
+      {"path": "get_bounds_ours.py", "lines": 86}
+    ]
+  },
+  "excluded": [
+    {"path": "paper pages 9 to 10 (references)", "reason": "skimmed; citations only"},
+    {"path": "paper pages 11 to 13 (Appendix A and B, proofs of Theorem 3.2 and Corollary 3.3)", "reason": "skimmed; the reproduction uses the stated closed-form bounds, not the proofs"},
+    {"path": "paper pages 14 to 15 (Appendix C and D, sigmoid and ReLU bound illustrations, quadratic bound derivation)", "reason": "skimmed; CROWN-Quad and general activations are outside the reproduced result"},
+    {"path": "paper page 17 (Appendix E.2, Table 7, general activations)", "reason": "skimmed; not the reproduced result"},
+    {"path": "Figures 1, 3 and 4 (activation bound illustrations)", "reason": "not inspected as images; they illustrate bounds that the text states in full"},
+    {"path": "README.md lines other than the 28 matching install, model, usage and license terms", "reason": "not read in this stage"},
+    {"path": "get_bounds_ours.py outside lines 117 to 175 and 598 to 624; main.py, train_nlayer.py, utils.py, get_bounds_general.py", "reason": "not read in this stage; see open questions"}
+  ],
+  "open_questions": [
+    "Does the m in the network label mx[n] count linear layers, so that 3x[1024] has 2 hidden layers? Check train_nlayer.py in the released code.",
+    "Training recipe of the pretrained MNIST ReLU models (epochs, optimizer, learning rate) is not in the paper; the model archive did not respond on 2026-12-01.",
+    "How the 100 test images and random targets were drawn (seed and skip rule for misclassified images) is delegated to the released code; check main.py and utils.py.",
+    "Does auto_LiRPA expose the Fast-Lin lower slope u/(u-l) for unstable ReLUs as an option, or does Fast-Lin need a separate implementation?",
+    "The paper says certified bounds come from a binary search on epsilon; the released compute_worst_bound_multi uses a fixed-step linear schedule. Which search produced Tables 4 to 6, and with what tolerance?",
+    "Figure 2 bars (visual read) put LP-Full at or above CROWN-Ada in all 4 panels, while the text says CROWN-Quad and CROWN-Ada achieve the largest lower bounds."
+  ]
+}

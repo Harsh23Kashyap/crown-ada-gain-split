@@ -1,0 +1,8 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "outputs": [
+  "results/rerun/extension/bounds.jsonl",
+  "results/rerun/extension/summary.json"
+ ]
+}

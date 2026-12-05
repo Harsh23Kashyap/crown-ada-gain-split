@@ -1,0 +1,208 @@
+{
+ "pairs": [
+  {
+   "name": "light text on bg",
+   "fg": "#1c211f",
+   "bg": "#f6f7f5",
+   "kind": "text"
+  },
+  {
+   "name": "light text on surface",
+   "fg": "#1c211f",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light text2 on bg",
+   "fg": "#434b47",
+   "bg": "#f6f7f5",
+   "kind": "text"
+  },
+  {
+   "name": "light text2 on surface",
+   "fg": "#434b47",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on bg",
+   "fg": "#5a625e",
+   "bg": "#f6f7f5",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on surface",
+   "fg": "#5a625e",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light ink on bg",
+   "fg": "#1f6e57",
+   "bg": "#f6f7f5",
+   "kind": "text"
+  },
+  {
+   "name": "light ink on surface",
+   "fg": "#1f6e57",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light primary button text on ink",
+   "fg": "#ffffff",
+   "bg": "#1f6e57",
+   "kind": "text"
+  },
+  {
+   "name": "light chart accent line on bg",
+   "fg": "#33997a",
+   "bg": "#f6f7f5",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart accent line on surface",
+   "fg": "#33997a",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart muted line on bg",
+   "fg": "#5a625e",
+   "bg": "#f6f7f5",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart muted line on surface",
+   "fg": "#5a625e",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart rule line on bg",
+   "fg": "#7a837e",
+   "bg": "#f6f7f5",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart rule line on surface",
+   "fg": "#7a837e",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart ink line on bg",
+   "fg": "#1f6e57",
+   "bg": "#f6f7f5",
+   "kind": "ui"
+  },
+  {
+   "name": "light chart ink line on surface",
+   "fg": "#1f6e57",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on bg",
+   "fg": "#e6ebe8",
+   "bg": "#141816",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on surface",
+   "fg": "#e6ebe8",
+   "bg": "#1c211f",
+   "kind": "text"
+  },
+  {
+   "name": "dark text2 on bg",
+   "fg": "#c3ccc7",
+   "bg": "#141816",
+   "kind": "text"
+  },
+  {
+   "name": "dark text2 on surface",
+   "fg": "#c3ccc7",
+   "bg": "#1c211f",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on bg",
+   "fg": "#a3ada8",
+   "bg": "#141816",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on surface",
+   "fg": "#a3ada8",
+   "bg": "#1c211f",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink on bg",
+   "fg": "#5fc2a2",
+   "bg": "#141816",
+   "kind": "text"
+  },
+  {
+   "name": "dark ink on surface",
+   "fg": "#5fc2a2",
+   "bg": "#1c211f",
+   "kind": "text"
+  },
+  {
+   "name": "dark primary button text on ink",
+   "fg": "#141816",
+   "bg": "#5fc2a2",
+   "kind": "text"
+  },
+  {
+   "name": "dark chart accent line on bg",
+   "fg": "#33997a",
+   "bg": "#141816",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart accent line on surface",
+   "fg": "#33997a",
+   "bg": "#1c211f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart muted line on bg",
+   "fg": "#a3ada8",
+   "bg": "#141816",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart muted line on surface",
+   "fg": "#a3ada8",
+   "bg": "#1c211f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart rule line on bg",
+   "fg": "#6f7a75",
+   "bg": "#141816",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart rule line on surface",
+   "fg": "#6f7a75",
+   "bg": "#1c211f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart ink line on bg",
+   "fg": "#5fc2a2",
+   "bg": "#141816",
+   "kind": "ui"
+  },
+  {
+   "name": "dark chart ink line on surface",
+   "fg": "#5fc2a2",
+   "bg": "#1c211f",
+   "kind": "ui"
+  }
+ ]
+}
