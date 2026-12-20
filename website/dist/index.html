@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Where CROWN-Ada's certified-radius gain comes from</title>
   <meta name="description" content="An independent study of CROWN that splits CROWN-Ada's certified-radius gain over Fast-Lin into its two passes on one retrained MNIST network, with a case view for every test image used.">
-  <script type="module" crossorigin src="/crown-ada-gain-split/assets/main-DM817zkM.js"></script>
-  <link rel="stylesheet" crossorigin href="/crown-ada-gain-split/assets/main-DbHX4qNK.css">
+  <script type="module" crossorigin src="./assets/main-oxkrzQc8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-DHi9piD5.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,10 +26,8 @@
     <div id="app" hidden>
       <div class="first">
         <section class="lead" aria-labelledby="question">
-          <h1 id="question">How much of <span class="nowrap">CROWN-Ada's</span> certified-radius gain over <span class="nowrap">Fast-Lin</span> comes from the last backward pass?</h1>
-
-          <h2>What the paper showed, on the authors' model</h2>
-          <p>CROWN certifies that no ℓ∞ perturbation smaller than a radius ε can turn a network's prediction into a chosen target class, by bounding each activation between two lines and carrying them backward from the output. Its ReLU variant CROWN-Ada picks a tighter lower line than Fast-Lin. On MNIST 3×[1024] with ℓ∞ and random targets, the paper reports CROWN-Ada's radius +16.2% above Fast-Lin's (Table 6, 100 images).</p>
+          <h1 id="question">Where CROWN-Ada’s gain comes from</h1>
+          <p class="opening-action"><a class="primary" id="go-case" href="#case">Compare saved test cases</a></p>
 
           <h2>What we found on our retrained network</h2>
           <p class="finding">Using CROWN-Ada's slopes only in the final backward pass keeps <span class="num key-figure">0.4175</span> of its gain over Fast-Lin (95% interval <span class="num">0.4113</span> to <span class="num">0.4238</span>, 95 of 95 MNIST test images). The upper limit is below the 0.75 threshold sealed before the run, so more than half of the gain needs the tighter hidden-layer bounds.</p>
@@ -81,8 +80,13 @@
 
       <div class="more">
         <details>
-          <summary><h2>The paper and its method (Zhang, Weng, Chen, Hsieh and Daniel, NeurIPS 2018)</h2></summary>
+          <summary><h2>The paper and its method</h2></summary>
           <div class="body">
+            <p>How much of <span class="nowrap">CROWN-Ada's</span> certified-radius gain over <span class="nowrap">Fast-Lin</span> comes from the last backward pass?</p>
+          <h2>What the paper showed, on the authors' model</h2>
+          <p>CROWN certifies that no ℓ∞ perturbation smaller than a radius ε can turn a network's prediction into a chosen target class, by bounding each activation between two lines and carrying them backward from the output. Its ReLU variant CROWN-Ada picks a tighter lower line than Fast-Lin. On MNIST 3×[1024] with ℓ∞ and random targets, the paper reports CROWN-Ada's radius +16.2% above Fast-Lin's (Table 6, 100 images).</p>
+
+
             <h3>What it set out to do</h3>
             <p>The paper sets out to certify a lower bound on the smallest ℓ∞ distortion that can push a network from its predicted class to a target class, for networks with general activations (ReLU, tanh, sigmoid and arctan). It extends the linear bounds of Fast-Lin, which handled ReLU only.</p>
             <h3>The method in plain terms</h3>
@@ -93,7 +97,7 @@
         </details>
 
         <details>
-          <summary><h2>Reproduction on our retrained network, compared with the paper's Table 6</h2></summary>
+          <summary><h2>Reproduction: our model versus Table 6</h2></summary>
           <div class="body">
             <p>The authors' pretrained model archive did not respond on 1 December 2026, so the network was retrained here (seed 0, 10 epochs) and reaches 98.03% test accuracy (9,803 of 10,000). Label: actual local execution.</p>
             <dl class="pair-list">
@@ -106,7 +110,7 @@
         </details>
 
         <details>
-          <summary><h2>Extension on our retrained network, 95 test images</h2></summary>
+          <summary><h2>Extension: 95 test images</h2></summary>
           <div class="body">
             <p>Each image's radius was computed four ways, with Fast-Lin or CROWN-Ada slopes for the hidden-layer intervals and, separately, for the final pass. The share kept is the cohort mean of (mixed radius minus Fast-Lin radius) over the cohort mean of (CROWN-Ada radius minus Fast-Lin radius), sealed with its 0.75 threshold before the run.</p>
             <dl class="pair-list">
@@ -121,7 +125,7 @@
         </details>
 
         <details>
-          <summary><h2>How the case view application works</h2></summary>
+          <summary><h2>How to read and check a case</h2></summary>
           <div class="body">
             <p>The case view lists every image in the cohort by MNIST test index, its true label and the random target class it was certified against. Choosing an image shows its four certified radii, the share each mixed variant keeps, and the unstable neurons in hidden layer 2 under each rule, beside a second image for comparison. On the ruler the selected image is the thick tick on each row and the comparison image the dashed one; the other ticks are the rest of the cohort.</p>
             <p>The page opens on the image whose final-pass share is the median of the cohort, compared with the image whose share is largest. Your last choice is kept in this browser when storage is allowed.</p>
@@ -131,7 +135,7 @@
         </details>
 
         <details>
-          <summary><h2>Methods and limits of our runs on the retrained network</h2></summary>
+          <summary><h2>Methods and limits</h2></summary>
           <div class="body">
             <ul>
               <li>One trained model, so the interval covers image-to-image variation only; the share could move with training, seed or architecture.</li>
@@ -146,7 +150,7 @@
         </details>
 
         <details>
-          <summary><h2>Evidence for every claim, with its label</h2></summary>
+          <summary><h2>Claim-by-claim evidence</h2></summary>
           <div class="body">
             <ol class="claims" id="claims-list"></ol>
           </div>
@@ -170,6 +174,7 @@
   <footer>
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of "Efficient Neural Network Robustness Certification with General Activation Functions"; not affiliated with or endorsed by its authors.</p>
+    <p><a href="https://github.com/Harsh23Kashyap/crown-ada-gain-split">Source and supplied research evidence</a></p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/crown-ada-gain-split">Source and supplied research evidence</a></p></body>
+</body>
 </html>

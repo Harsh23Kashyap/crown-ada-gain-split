@@ -173,3 +173,6 @@ footer p { margin: 0.25rem 0; }
   .case { border-radius: 12px; }
   button.primary { margin-left: 0; }
 }
+
+.lead .opening-action { margin: 1.5rem 0 2rem; }
+.opening-action a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; background: var(--ink); color: var(--on-ink); }

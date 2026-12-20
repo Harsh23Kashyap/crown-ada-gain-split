@@ -229,6 +229,12 @@ function choose(a: number, b: number): void {
 function wire(): void {
   if (wired) return;
   wired = true;
+  document.querySelector<HTMLAnchorElement>("#go-case")!.addEventListener("click", (event) => {
+    event.preventDefault();
+    history.replaceState(null, "", "#case");
+    document.querySelector("#case")!.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+    caseSelect.focus({ preventScroll: true });
+  });
   caseSelect.addEventListener("change", () => choose(Number(caseSelect.value), compared));
   compareSelect.addEventListener("change", () => choose(selected, Number(compareSelect.value)));
   playback = new Playback(VARIANTS.length, 1200, (i) => { showStep(i); if (!reducedMotion.matches) stateText(playMode); }, (s) => stateText(s));
